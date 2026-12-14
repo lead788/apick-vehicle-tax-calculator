@@ -1,0 +1,46 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "배기량",
+  "sampleCsv": "배기량,차령\r\n1998,5\r\n",
+  "sampleValues": [
+    "1998"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/vehicle_tax_calc": {
+      "result": {
+        "year": 2026,
+        "cc": 1998,
+        "car_age_years": 5,
+        "discount_rate": 15,
+        "vehicle_tax": 339660,
+        "local_education_tax": 101898,
+        "total": 441558
+      },
+      "cost": 20
+    }
+  },
+  "expect": {
+    "자동차세": "339,660",
+    "합계": "441,558"
+  },
+  "expectedRows": [
+    {
+      "입력값": "1998",
+      "차령": "5",
+      "경감률(%)": 15,
+      "자동차세": "339,660",
+      "지방교육세": "101,898",
+      "합계": "441,558",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/vehicle_tax_calc"
+  ],
+  "expectedFirstParams": {
+    "cc": "1998",
+    "car_age_years": "5"
+  }
+}

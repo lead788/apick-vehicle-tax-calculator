@@ -1,0 +1,25 @@
+{
+  "name": "apick-vehicle-tax-calculator",
+  "version": "1.0.0",
+  "description": "자동차세 계산기 — 배기량·차령 목록으로 연 자동차세·지방교육세·합계를 계산합니다. 차량 유지비 예산 산정에 씁니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "vehicle-tax-calculator": "bin/vehicle-tax-calculator.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/vehicle-tax-calculator.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "vehicle",
+    "tax"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "apick-vehicle-tax-calculator",
+  "bin": "vehicle-tax-calculator",
+  "title": "자동차세 계산기",
+  "description": "배기량·차령 목록으로 연 자동차세·지방교육세·합계를 계산합니다. 차량 유지비 예산 산정에 씁니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "배기량",
+    "alias": [
+      "cc"
+    ],
+    "normalize": "digits"
+  },
+  "options": [
+    {
+      "name": "year",
+      "help": "과세 연도"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/vehicle_tax_calc",
+      "params": {
+        "cc": "{input}",
+        "car_age_years": "{col.차령}",
+        "year": "{opt.year}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "차령",
+      "path": [
+        "$extra",
+        "차령"
+      ]
+    },
+    {
+      "name": "경감률(%)",
+      "path": [
+        "result.discount_rate"
+      ]
+    },
+    {
+      "name": "자동차세",
+      "path": [
+        "result.vehicle_tax"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "지방교육세",
+      "path": [
+        "result.local_education_tax"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "합계",
+      "path": [
+        "result.total"
+      ],
+      "fmt": "won"
+    }
+  ],
+  "summary": [
+    {
+      "type": "sum",
+      "col": "합계",
+      "title": "세액 합계(원)"
+    }
+  ]
+}
